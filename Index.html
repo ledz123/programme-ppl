@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programme PPL — Transformation 90 Jours</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --red: #E81F2E;
+    --red-dark: #9B1520;
+    --white: #F5F0EB;
+    --gray: #1C1C1C;
+    --gray2: #2A2A2A;
+    --gray3: #3D3D3D;
+    --text-muted: #888;
+    --green: #1DB954;
+    --yellow: #F5C518;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–black);
+color: var(–white);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+line-height: 1.6;
+}
+
+/* HERO */
+.hero {
+background: linear-gradient(135deg, #0a0a0a 0%, #1a0508 50%, #0a0a0a 100%);
+border-bottom: 1px solid var(–gray3);
+padding: 48px 24px 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: ‘’;
+position: absolute;
+top: -50%;
+left: 50%;
+transform: translateX(-50%);
+width: 600px;
+height: 600px;
+background: radial-gradient(circle, rgba(232,31,46,0.08) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.hero-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+letter-spacing: 4px;
+color: var(–red);
+text-transform: uppercase;
+margin-bottom: 16px;
+}
+
+.hero h1 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(52px, 12vw, 96px);
+letter-spacing: 2px;
+line-height: 0.9;
+margin-bottom: 20px;
+color: var(–white);
+}
+
+.hero h1 span { color: var(–red); }
+
+.hero-sub {
+font-size: 14px;
+color: var(–text-muted);
+max-width: 500px;
+margin: 0 auto 32px;
+}
+
+.hero-stats {
+display: flex;
+justify-content: center;
+gap: 32px;
+flex-wrap: wrap;
+}
+
+.stat {
+text-align: center;
+}
+
+.stat-num {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 36px;
+color: var(–red);
+line-height: 1;
+}
+
+.stat-label {
+font-size: 11px;
+color: var(–text-muted);
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+
+/* NAV */
+.nav {
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(10,10,10,0.95);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(–gray3);
+padding: 0 16px;
+display: flex;
+gap: 4px;
+overflow-x: auto;
+scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+padding: 14px 16px;
+background: none;
+border: none;
+color: var(–text-muted);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 13px;
+font-weight: 500;
+cursor: pointer;
+white-space: nowrap;
+border-bottom: 2px solid transparent;
+transition: all 0.2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+color: var(–white);
+border-bottom-color: var(–red);
+}
+
+/* CONTENT */
+.content { padding: 24px 16px; max-width: 800px; margin: 0 auto; }
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* DAY HEADER */
+.day-header {
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 24px;
+padding-bottom: 16px;
+border-bottom: 1px solid var(–gray3);
+}
+
+.day-badge {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 48px;
+color: var(–red);
+line-height: 1;
+min-width: 60px;
+}
+
+.day-info h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 32px;
+letter-spacing: 1px;
+line-height: 1;
+}
+
+.day-info p {
+font-size: 13px;
+color: var(–text-muted);
+margin-top: 4px;
+}
+
+.day-tags {
+display: flex;
+gap: 8px;
+margin-top: 8px;
+flex-wrap: wrap;
+}
+
+.tag {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 1px;
+padding: 3px 8px;
+border-radius: 2px;
+text-transform: uppercase;
+}
+
+.tag-red { background: rgba(232,31,46,0.15); color: var(–red); border: 1px solid rgba(232,31,46,0.3); }
+.tag-green { background: rgba(29,185,84,0.1); color: var(–green); border: 1px solid rgba(29,185,84,0.2); }
+.tag-yellow { background: rgba(245,197,24,0.1); color: var(–yellow); border: 1px solid rgba(245,197,24,0.2); }
+
+/* EXERCISE CARD */
+.exercise-card {
+background: var(–gray);
+border: 1px solid var(–gray3);
+border-radius: 12px;
+margin-bottom: 16px;
+overflow: hidden;
+transition: border-color 0.2s;
+}
+
+.exercise-card:hover { border-color: var(–gray3); }
+
+.exercise-header {
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 16px;
+cursor: pointer;
+user-select: none;
+}
+
+.exercise-num {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 28px;
+color: var(–red);
+min-width: 36px;
+line-height: 1;
+}
+
+.exercise-main { flex: 1; }
+
+.exercise-name {
+font-weight: 600;
+font-size: 15px;
+margin-bottom: 4px;
+}
+
+.exercise-meta {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.meta-pill {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: var(–text-muted);
+display: flex;
+align-items: center;
+gap: 4px;
+}
+
+.meta-pill strong { color: var(–white); }
+
+.exercise-muscle {
+font-size: 11px;
+padding: 4px 10px;
+border-radius: 20px;
+background: rgba(232,31,46,0.1);
+color: var(–red);
+border: 1px solid rgba(232,31,46,0.2);
+white-space: nowrap;
+align-self: flex-start;
+}
+
+.expand-icon {
+color: var(–text-muted);
+font-size: 18px;
+transition: transform 0.3s;
+min-width: 20px;
+text-align: center;
+}
+
+.exercise-card.open .expand-icon { transform: rotate(180deg); }
+
+.exercise-body {
+display: none;
+padding: 0 16px 16px;
+border-top: 1px solid var(–gray3);
+margin-top: 0;
+}
+
+.exercise-card.open .exercise-body { display: block; }
+
+.exercise-body-inner {
+padding-top: 16px;
+display: grid;
+gap: 16px;
+}
+
+.machine-info {
+background: var(–gray2);
+border-radius: 8px;
+padding: 14px;
+display: flex;
+gap: 12px;
+align-items: flex-start;
+}
+
+.machine-icon {
+font-size: 28px;
+min-width: 36px;
+}
+
+.machine-text h4 {
+font-size: 12px;
+font-weight: 600;
+color: var(–text-muted);
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 4px;
+}
+
+.machine-text p {
+font-size: 13px;
+color: var(–white);
+}
+
+.steps-list {
+list-style: none;
+}
+
+.steps-list h4 {
+font-size: 12px;
+font-weight: 600;
+color: var(–text-muted);
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 10px;
+}
+
+.steps-list li {
+display: flex;
+gap: 12px;
+align-items: flex-start;
+padding: 8px 0;
+border-bottom: 1px solid var(–gray3);
+font-size: 13px;
+}
+
+.steps-list li:last-child { border-bottom: none; }
+
+.step-num {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 18px;
+color: var(–red);
+min-width: 20px;
+line-height: 1.3;
+}
+
+.errors-box {
+background: rgba(232,31,46,0.05);
+border: 1px solid rgba(232,31,46,0.15);
+border-radius: 8px;
+padding: 14px;
+}
+
+.errors-box h4 {
+font-size: 12px;
+font-weight: 600;
+color: var(–red);
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 10px;
+}
+
+.error-item {
+display: flex;
+gap: 8px;
+font-size: 13px;
+padding: 4px 0;
+color: #ccc;
+}
+
+.error-item::before { content: ‘⚠’; color: var(–red); }
+
+.sets-display {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+}
+
+.set-box {
+background: var(–gray2);
+border-radius: 8px;
+padding: 12px;
+text-align: center;
+border: 1px solid var(–gray3);
+}
+
+.set-box-val {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 28px;
+color: var(–red);
+line-height: 1;
+}
+
+.set-box-label {
+font-size: 11px;
+color: var(–text-muted);
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+/* SECTION SEPARATOR */
+.section-sep {
+display: flex;
+align-items: center;
+gap: 12px;
+margin: 28px 0 20px;
+}
+
+.section-sep-label {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 18px;
+letter-spacing: 2px;
+color: var(–text-muted);
+white-space: nowrap;
+}
+
+.section-sep-line {
+flex: 1;
+height: 1px;
+background: var(–gray3);
+}
+
+/* WEEK SCHEDULE */
+.schedule-grid {
+display: grid;
+gap: 8px;
+margin-bottom: 32px;
+}
+
+.schedule-row {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 12px 16px;
+background: var(–gray);
+border-radius: 8px;
+border: 1px solid var(–gray3);
+}
+
+.schedule-day {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: var(–text-muted);
+min-width: 70px;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.schedule-session {
+font-weight: 600;
+font-size: 14px;
+}
+
+.schedule-session.push { color: #FF6B6B; }
+.schedule-session.pull { color: #4ECDC4; }
+.schedule-session.legs { color: #95E77E; }
+.schedule-session.rest { color: var(–text-muted); }
+
+.schedule-muscles {
+margin-left: auto;
+font-size: 12px;
+color: var(–text-muted);
+}
+
+/* TIP BOX */
+.tip-box {
+background: rgba(29,185,84,0.05);
+border: 1px solid rgba(29,185,84,0.15);
+border-radius: 8px;
+padding: 14px 16px;
+margin-bottom: 16px;
+font-size: 13px;
+color: #ccc;
+}
+
+.tip-box strong { color: var(–green); }
+
+@media (max-width: 500px) {
+.sets-display { grid-template-columns: repeat(3, 1fr); }
+.schedule-muscles { display: none; }
+.hero h1 { font-size: 52px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- HERO -->
+
+<div class="hero">
+  <div class="hero-label">18 Mars → 18 Juin 2026</div>
+  <h1>PUSH<br><span>PULL</span><br>LEGS</h1>
+  <p class="hero-sub">Programme complet 6 jours/semaine — Basic Fit — Débutant → Intermédiaire</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">Séances/semaine</div></div>
+    <div class="stat"><div class="stat-num">23</div><div class="stat-label">Exercices</div></div>
+    <div class="stat"><div class="stat-num">90</div><div class="stat-label">Jours</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('overview')">Vue d'ensemble</button>
+  <button class="nav-btn" onclick="showSection('push')">PUSH — Lun/Jeu</button>
+  <button class="nav-btn" onclick="showSection('pull')">PULL — Mar/Ven</button>
+  <button class="nav-btn" onclick="showSection('legs')">LEGS + ABDOS — Mer/Sam</button>
+</nav>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+  <!-- OVERVIEW -->
+
+  <div id="overview" class="section active">
+    <div class="tip-box">
+      <strong>📋 Comment utiliser ce programme</strong> — Clique sur chaque exercice pour voir la technique complète, la machine à utiliser et les erreurs à éviter.
+    </div>
+
+```
+<div class="schedule-grid">
+  <div class="schedule-row">
+    <span class="schedule-day">Lundi</span>
+    <span class="schedule-session push">PUSH A</span>
+    <span class="schedule-muscles">Épaules · Pecs · Triceps</span>
+  </div>
+  <div class="schedule-row">
+    <span class="schedule-day">Mardi</span>
+    <span class="schedule-session pull">PULL A</span>
+    <span class="schedule-muscles">Dos · Biceps</span>
+  </div>
+  <div class="schedule-row">
+    <span class="schedule-day">Mercredi</span>
+    <span class="schedule-session legs">LEGS + ABDOS</span>
+    <span class="schedule-muscles">Cuisses · Fessiers · Abdos</span>
+  </div>
+  <div class="schedule-row">
+    <span class="schedule-day">Jeudi</span>
+    <span class="schedule-session push">PUSH B</span>
+    <span class="schedule-muscles">Épaules · Pecs · Triceps</span>
+  </div>
+  <div class="schedule-row">
+    <span class="schedule-day">Vendredi</span>
+    <span class="schedule-session pull">PULL B</span>
+    <span class="schedule-muscles">Dos · Biceps</span>
+  </div>
+  <div class="schedule-row">
+    <span class="schedule-day">Samedi</span>
+    <span class="schedule-session legs">LEGS + ABDOS</span>
+    <span class="schedule-muscles">Cuisses · Fessiers · Abdos</span>
+  </div>
+  <div class="schedule-row">
+    <span class="schedule-day">Dimanche</span>
+    <span class="schedule-session rest">REPOS</span>
+    <span class="schedule-muscles">Récupération</span>
+  </div>
+</div>
+
+<div class="tip-box">
+  <strong>⚡ Règle numéro 1 :</strong> Les 3 premières semaines — technique parfaite, charges légères. Tu dois finir chaque série avec 2-3 reps de réserve. Pas d'ego.
+</div>
+<div class="tip-box">
+  <strong>📈 Surcharge progressive :</strong> Dès que tu fais toutes les reps proprement → tu augmentes le poids à la prochaine séance. C'est ce qui construit le muscle.
+</div>
+<div class="tip-box">
+  <strong>⏱ Repos entre séries :</strong> 60-90 secondes pour les petits muscles (épaules, bras, abdos). 90-120 secondes pour les grands muscles (dos, pecs, jambes).
+</div>
+<div class="tip-box">
+  <strong>🔥 Échauffement obligatoire :</strong> 5 minutes avant chaque séance — rotations épaules, bras croisés poitrine, 10 squats air, 1 min jumping jacks.
+</div>
+```
+
+  </div>
+
+  <!-- PUSH -->
+
+  <div id="push" class="section">
+    <div class="day-header">
+      <div class="day-badge">A+B</div>
+      <div class="day-info">
+        <h2>PUSH — LUNDI & JEUDI</h2>
+        <p>Poussée — Épaules, Pectoraux, Triceps</p>
+        <div class="day-tags">
+          <span class="tag tag-red">Priorité : Épaules</span>
+          <span class="tag tag-green">5 exercices</span>
+          <span class="tag tag-yellow">60-75 min</span>
+        </div>
+      </div>
+    </div>
+
+```
+<div class="tip-box">
+  <strong>⚠️ Règle PUSH :</strong> Les épaules TOUJOURS en premier. C'est ta priorité visuelle. Quand tu es frais = meilleur travail.
+</div>
+
+<!-- SÉANCE A -->
+<div class="section-sep">
+  <span class="section-sep-label">SÉANCE A — LUNDI</span>
+  <div class="section-sep-line"></div>
+</div>
+
+<!-- Ex 1 -->
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">01</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Développé Militaire Haltères</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>10-12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>90s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Épaules</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🏋️</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>2 haltères + banc avec dossier réglable à 90° (ou position debout). Haltères dans le rack libre.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Assis dos droit, haltères à hauteur des épaules, coudes à 90°, paumes vers l'avant</li>
+        <li><span class="step-num">2</span>Pousse les haltères vers le haut jusqu'à extension presque complète des bras</li>
+        <li><span class="step-num">3</span>Les haltères se rejoignent légèrement en haut sans se toucher</li>
+        <li><span class="step-num">4</span>Descends lentement (2-3 secondes) jusqu'à la position de départ</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Creuser le bas du dos — garde le dos collé au dossier</div>
+        <div class="error-item">Monter les haltères devant toi au lieu de verticalement</div>
+        <div class="error-item">Bloquer les coudes en haut — garde une légère flexion</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex 2 -->
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">02</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Élévations Latérales Haltères</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>15 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>60s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Épaules</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🏋️</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>2 petits haltères légers (5-8 kg max au début). Debout ou assis sur un banc.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">15</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">60s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Debout, haltères le long du corps, légère flexion des coudes</li>
+        <li><span class="step-num">2</span>Lève les bras sur les côtés jusqu'à hauteur des épaules — pas plus haut</li>
+        <li><span class="step-num">3</span>Le petit doigt légèrement plus haut que le pouce en haut du mouvement</li>
+        <li><span class="step-num">4</span>Descends lentement et contrôlé — 2 secondes minimum</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Prendre trop lourd et se balancer — poids léger, contrôle total</div>
+        <div class="error-item">Monter les bras au-dessus des épaules — risque de blessure</div>
+        <div class="error-item">Hausser les épaules pendant le mouvement</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex 3 -->
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">03</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Développé Couché Haltères</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>10-12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>90s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Pectoraux</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🛏️</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Banc plat + 2 haltères. Zone haltères libres du Basic Fit.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Allongé sur le banc plat, pieds à plat au sol, dos légèrement arqué naturellement</li>
+        <li><span class="step-num">2</span>Haltères à hauteur de la poitrine, coudes à 45° du corps (pas 90°)</li>
+        <li><span class="step-num">3</span>Pousse les haltères vers le haut en les rapprochant légèrement</li>
+        <li><span class="step-num">4</span>Descends lentement jusqu'à sentir l'étirement des pecs</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Coudes à 90° — trop de stress sur les épaules, mets-les à 45°</div>
+        <div class="error-item">Rebondir les haltères sur la poitrine — mouvement contrôlé</div>
+        <div class="error-item">Décoller les fesses du banc</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex 4 -->
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">04</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Écartés Haltères Incliné</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>60s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Haut Pecs</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">📐</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Banc incliné à 30-45° + 2 haltères légers. Zone haltères libres.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">3</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">60s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Allongé sur banc incliné, haltères bras tendus au-dessus de la poitrine</li>
+        <li><span class="step-num">2</span>Ouvre les bras en arc de cercle vers les côtés — légère flexion des coudes</li>
+        <li><span class="step-num">3</span>Descends jusqu'à sentir un bon étirement des pecs</li>
+        <li><span class="step-num">4</span>Remonte en arc de cercle comme si tu embrassais un arbre</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Trop plier les coudes — c'est un mouvement d'ouverture, pas un curl</div>
+        <div class="error-item">Descendre trop bas — risque de blessure épaule</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex 5 -->
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">05</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Triceps Poulie Haute</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>15 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>60s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Triceps</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🔗</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Machine à câbles — poulie haute avec corde ou barre droite. Régler la poulie en position haute.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">3</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">15</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">60s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Face à la machine, poignée à hauteur de la poitrine, coudes collés au corps</li>
+        <li><span class="step-num">2</span>Pousse la corde vers le bas jusqu'à extension complète des bras</li>
+        <li><span class="step-num">3</span>En bas, écarte légèrement la corde vers l'extérieur pour maximiser la contraction</li>
+        <li><span class="step-num">4</span>Remonte lentement — les coudes ne bougent pas</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Bouger les coudes — ils restent collés au corps tout le mouvement</div>
+        <div class="error-item">Se pencher en avant et utiliser le poids du corps</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SÉANCE B -->
+<div class="section-sep">
+  <span class="section-sep-label">SÉANCE B — JEUDI</span>
+  <div class="section-sep-line"></div>
+</div>
+
+<!-- Ex B1 -->
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">01</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Arnold Press</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>10-12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>90s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Épaules 360°</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🏋️</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>2 haltères + banc dossier 90°. Exercice complet qui travaille les 3 faisceaux des épaules.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Haltères devant toi à hauteur d'épaules, paumes vers TOI (position curl)</li>
+        <li><span class="step-num">2</span>En poussant vers le haut, tourne les paumes vers l'AVANT</li>
+        <li><span class="step-num">3</span>Extension complète en haut, puis descend en faisant la rotation inverse</li>
+        <li><span class="step-num">4</span>Retour position de départ paumes vers toi</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Oublier la rotation — c'est elle qui active tous les faisceaux</div>
+        <div class="error-item">Aller trop vite — mouvement lent et contrôlé</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex B2 -->
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">02</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Élévations Latérales Câble</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>15 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>60s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Épaules</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🔗</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Machine à câbles — poulie basse avec poignée simple. Supérieur aux haltères car tension constante tout le mouvement.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">15</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">60s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Côté de la machine, prends la poignée avec la main opposée au câble</li>
+        <li><span class="step-num">2</span>Lève le bras sur le côté jusqu'à hauteur d'épaule</li>
+        <li><span class="step-num">3</span>Descends lentement en gardant la tension</li>
+        <li><span class="step-num">4</span>Fais les deux côtés — changer de côté entre les séries</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Lâcher la tension en bas — garde toujours le câble tendu</div>
+        <div class="error-item">Monter le bras trop haut — épaule = limite</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex B3 -->
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">03</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Développé Incliné Haltères</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>10-12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>90s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Haut Pecs</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">📐</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Banc incliné à 30-45° + 2 haltères. Travaille le haut des pectoraux — zone qui donne le relief de poitrine.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Banc à 30-45°, haltères à hauteur de la poitrine haute, coudes à 45°</li>
+        <li><span class="step-num">2</span>Pousse vers le haut et légèrement vers le centre</li>
+        <li><span class="step-num">3</span>Descends lentement en sentant l'étirement du haut des pecs</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Banc trop incliné (>45°) — ça devient un exercice d'épaules</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex B4 -->
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">04</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Dips (Barre parallèles)</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>Max reps</strong></span>
+        <span class="meta-pill">⏱ <strong>90s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Triceps + Pecs</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🤸</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Barres parallèles ou machine à dips assistée. Si trop difficile au début — utilise la machine à dips avec contrepoids.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">3</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">MAX</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Bras tendus sur les barres, corps droit ou légèrement penché en avant</li>
+        <li><span class="step-num">2</span>Descends jusqu'à ce que les bras soient à 90° ou légèrement en dessous</li>
+        <li><span class="step-num">3</span>Remonte en poussant fort — expire à la montée</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Descendre trop bas — risque épaules, 90° maximum</div>
+        <div class="error-item">Se balancer — mouvement contrôlé uniquement</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex B5 -->
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">05</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Triceps Barre EZ</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>60s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Triceps</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🏋️</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Barre EZ (barre courbée) + banc plat. La barre EZ protège les poignets mieux qu'une barre droite.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">3</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">60s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Allongé sur le banc, barre tenue bras tendus au-dessus de la tête</li>
+        <li><span class="step-num">2</span>Plie les coudes pour descendre la barre vers le front — coudes fixes</li>
+        <li><span class="step-num">3</span>Remonte en extension complète — seulement les avant-bras bougent</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Bouger les coudes — ils pointent vers le plafond et restent fixes</div>
+        <div class="error-item">Descendre trop vite — risque de blessure au front</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- PULL -->
+
+  <div id="pull" class="section">
+    <div class="day-header">
+      <div class="day-badge">A+B</div>
+      <div class="day-info">
+        <h2>PULL — MARDI & VENDREDI</h2>
+        <p>Tirage — Dos, Biceps</p>
+        <div class="day-tags">
+          <span class="tag tag-red">Priorité : Dos large</span>
+          <span class="tag tag-green">5 exercices</span>
+          <span class="tag tag-yellow">60-75 min</span>
+        </div>
+      </div>
+    </div>
+
+```
+<div class="section-sep">
+  <span class="section-sep-label">SÉANCE A — MARDI</span>
+  <div class="section-sep-line"></div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">01</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Tirage Vertical Prise Large</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>10-12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>90s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Dos Large</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🔗</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Machine tirage vertical (lat pulldown) — câble avec barre longue. L'exercice numéro 1 pour le dos en V.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Assis, cuisses bloquées sous les coussinets, prise large au-delà des épaules</li>
+        <li><span class="step-num">2</span>Bascule légèrement en arrière (10-15°), regarde vers le haut</li>
+        <li><span class="step-num">3</span>Tire la barre vers le haut de la poitrine en ramenant les coudes vers le bas et l'arrière</li>
+        <li><span class="step-num">4</span>Contracte fort le dos en bas, remonte lentement bras presque tendus</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Tirer avec les bras — pense à ramener les coudes, pas à plier les bras</div>
+        <div class="error-item">Se pencher trop en arrière — 10-15° maximum</div>
+        <div class="error-item">Tirer derrière la nuque — risque de blessure cervicale</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">02</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Rowing Haltère Unilatéral</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>10-12 reps/côté</strong></span>
+        <span class="meta-pill">⏱ <strong>90s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Dos + Biceps</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🏋️</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>1 haltère + banc plat. Un genou et une main sur le banc pour le support.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Genou et main droits sur le banc, dos parallèle au sol, haltère dans la main gauche</li>
+        <li><span class="step-num">2</span>Haltère bras tendu vers le bas, paume vers toi</li>
+        <li><span class="step-num">3</span>Tire le haltère vers la hanche — coude rasant le corps</li>
+        <li><span class="step-num">4</span>Contracte fort le dos en haut, descends lentement</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Tourner le buste — le dos reste parallèle au sol</div>
+        <div class="error-item">Tirer le coude trop loin en arrière — hanche = bonne hauteur</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">03</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Face Pull Poulie</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>15 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>60s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Épaules arrière</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🔗</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Machine câbles — poulie haute avec corde. Exercice essentiel pour la santé des épaules et le dos arrière.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">15</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">60s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Face à la machine, poulie à hauteur des yeux, prends la corde à deux mains</li>
+        <li><span class="step-num">2</span>Tire la corde vers ton visage — coudes à hauteur des épaules</li>
+        <li><span class="step-num">3</span>En fin de mouvement, les mains passent de chaque côté de la tête</li>
+        <li><span class="step-num">4</span>Contracte les muscles entre les omoplates, reviens lentement</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Tirer trop bas — la corde doit venir vers le visage, pas la poitrine</div>
+        <div class="error-item">Trop de poids — mouvement de précision, pas de force</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">04</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Curl Haltères Debout</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>60s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Biceps</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🏋️</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>2 haltères. L'exercice classique biceps — prise supination (paumes vers le haut).</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">3</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">60s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Debout, haltères le long du corps paumes vers l'avant</li>
+        <li><span class="step-num">2</span>Lève les haltères en pliant les coudes — coudes collés au corps</li>
+        <li><span class="step-num">3</span>Contracte fort les biceps en haut</li>
+        <li><span class="step-num">4</span>Descends lentement — 2-3 secondes</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Balancer le dos en arrière pour aider — coudes fixes</div>
+        <div class="error-item">Lâcher trop vite en descente — c'est là que le muscle se construit</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">05</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Curl Marteau</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>60s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Biceps + Avant-bras</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🔨</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>2 haltères. Prise neutre (pouce vers le haut) — travaille la tête longue du biceps et les avant-bras.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">3</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">60s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Haltères le long du corps, pouces vers le haut (comme tenir un marteau)</li>
+        <li><span class="step-num">2</span>Monte les haltères en gardant les paumes face à face</li>
+        <li><span class="step-num">3</span>Coudes fixes, mouvement des avant-bras uniquement</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Tourner les poignets — la prise neutre reste neutre tout le mouvement</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-sep">
+  <span class="section-sep-label">SÉANCE B — VENDREDI</span>
+  <div class="section-sep-line"></div>
+</div>
+
+<div class="tip-box">
+  <strong>Vendredi :</strong> Rowing barre, Tirage horizontal câble, Pull-over poulie, Curl pupitre, Curl concentration. Même logique que mardi — dos en priorité, biceps en finition.
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">01</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Rowing Barre</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>10-12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>90s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Dos épaisseur</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🏋️</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Barre olympique + disques. Rack ou sol. L'exercice roi pour l'épaisseur du dos.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Penché en avant à 45°, dos droit, barre prise largeur épaules</li>
+        <li><span class="step-num">2</span>Tire la barre vers le nombril en ramenant les coudes vers l'arrière</li>
+        <li><span class="step-num">3</span>Contracte fort les omoplates ensemble en haut</li>
+        <li><span class="step-num">4</span>Descends lentement jusqu'à extension complète des bras</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Dos rond — danger pour les lombaires, dos droit obligatoire</div>
+        <div class="error-item">Se redresser pour aider — reste penché à 45°</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">02</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Curl Pupitre (Curl Larry Scott)</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>10 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>60s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Biceps isolation</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">📐</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Pupitre à curl (ou banc incliné retourné) + barre EZ ou haltère. Isole parfaitement les biceps.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">3</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">10</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">60s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Assis au pupitre, bras posés sur le coussin incliné, barre EZ en mains</li>
+        <li><span class="step-num">2</span>Lève la barre jusqu'aux épaules — mouvement lent et contrôlé</li>
+        <li><span class="step-num">3</span>Descends très lentement — ne bloque pas les coudes en bas</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Décoller les bras du coussin — ils restent collés tout le mouvement</div>
+        <div class="error-item">Aller trop vite en descente — c'est là que le biceps se construit</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- LEGS + ABDOS -->
+
+  <div id="legs" class="section">
+    <div class="day-header">
+      <div class="day-badge">×2</div>
+      <div class="day-info">
+        <h2>LEGS + ABDOS — MER & SAM</h2>
+        <p>Jambes + Abdominaux — 2x par semaine</p>
+        <div class="day-tags">
+          <span class="tag tag-red">Abdos après Legs</span>
+          <span class="tag tag-green">8 exercices</span>
+          <span class="tag tag-yellow">70-80 min</span>
+        </div>
+      </div>
+    </div>
+
+```
+<div class="tip-box">
+  <strong>🔥 Abdos visibles :</strong> Les abdos se dessinent à 13% de MG. Tu es à 19%. Les exercices construisent le muscle — le déficit calorique révèle le muscle. Les deux ensemble = abdos visibles dans 60-70 jours.
+</div>
+
+<div class="section-sep">
+  <span class="section-sep-label">LEGS — JAMBES</span>
+  <div class="section-sep-line"></div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">01</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Squat Barre</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>10-12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>120s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Quadriceps + Fessiers</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🏗️</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Rack à squat + barre olympique. Les 3 premières semaines — fais des squats air (sans barre) pour apprendre le mouvement.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">120s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Barre posée sur les trapèzes (pas la nuque), pieds largeur épaules, orteils légèrement ouverts</li>
+        <li><span class="step-num">2</span>Inspire fort, descends comme pour t'asseoir sur une chaise — genoux dans l'axe des orteils</li>
+        <li><span class="step-num">3</span>Descends jusqu'à ce que les cuisses soient parallèles au sol minimum</li>
+        <li><span class="step-num">4</span>Remonte en poussant dans le sol — expire en montant</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Genoux qui rentrent vers l'intérieur — pousse-les vers l'extérieur</div>
+        <div class="error-item">Talons qui décollent — si ça arrive, travaille la mobilité cheville</div>
+        <div class="error-item">Dos qui s'arrondit — dos droit et poitrine haute</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">02</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Presse à Cuisses</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>120s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Quadriceps</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🦵</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Machine presse à cuisses (leg press). Assis dans le siège, pieds sur la plateforme inclinée.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">120s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Pieds largeur épaules sur la plateforme, dos collé au dossier</li>
+        <li><span class="step-num">2</span>Déverrouille la sécurité, descends lentement jusqu'à 90° aux genoux</li>
+        <li><span class="step-num">3</span>Pousse fort en extension — ne bloque pas les genoux en haut</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Fesses qui décollent du siège en descente — signe que tu descends trop bas</div>
+        <div class="error-item">Bloquer les genoux en extension complète — garde une légère flexion</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">03</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Fentes Haltères</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>12 reps/côté</strong></span>
+        <span class="meta-pill">⏱ <strong>90s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Quadriceps + Fessiers</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🏋️</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>2 haltères. Espace pour marcher — couloir ou zone dégagée du Basic Fit.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">3</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Debout, haltères le long du corps</li>
+        <li><span class="step-num">2</span>Grand pas en avant, descends le genou arrière vers le sol sans le toucher</li>
+        <li><span class="step-num">3</span>Genou avant dans l'axe du pied — ne dépasse pas le bout du pied</li>
+        <li><span class="step-num">4</span>Remonte et fais le pas suivant avec l'autre jambe</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Genou avant qui rentre vers l'intérieur</div>
+        <div class="error-item">Pencher le buste en avant — reste droit</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">04</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Leg Curl Couché</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>12 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>90s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Ischio-jambiers</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🦵</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Machine leg curl couché. Allongé sur le ventre, chevilles sous le coussin rembourré.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">12</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Allongé ventre sur la machine, chevilles sous le coussin</li>
+        <li><span class="step-num">2</span>Remonte les talons vers les fesses en contractant les ischio</li>
+        <li><span class="step-num">3</span>Maintiens 1 seconde en haut, descends lentement</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Décoller les hanches de la machine — reste plaqué</div>
+        <div class="error-item">Descendre trop vite — 2-3 secondes minimum</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">05</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Mollets Debout</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>20 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>60s repos</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Mollets</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">👟</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Machine mollets debout ou bord d'une marche avec haltères. Les mollets récupèrent vite — beaucoup de reps.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">20</div><div class="set-box-label">Reps</div></div>
+        <div class="set-box"><div class="set-box-val">60s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Orteils sur le bord d'une marche ou plateforme, talons dans le vide</li>
+        <li><span class="step-num">2</span>Monte sur la pointe des pieds — contraction maximale en haut</li>
+        <li><span class="step-num">3</span>Descends jusqu'à sentir l'étirement complet du mollet</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Mouvement trop court — amplitude complète obligatoire</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-sep">
+  <span class="section-sep-label">ABDOS — APRÈS LEGS</span>
+  <div class="section-sep-line"></div>
+</div>
+
+<div class="tip-box">
+  <strong>⏱ Abdos en circuit :</strong> Enchaîne les 3 exercices sans repos entre eux. Repos de 90 secondes après le circuit. Répète 3-4 fois.
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">A1</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Crunch à la Poulie</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3-4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>15 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>Circuit</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Abdos haut</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🔗</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Machine câbles — poulie haute avec corde. Meilleur que le crunch au sol car tension constante.</p>
+        </div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>À genoux face à la machine, corde derrière la nuque (ne pas tirer dessus)</li>
+        <li><span class="step-num">2</span>Contracte les abdos en fléchissant le buste vers le bas</li>
+        <li><span class="step-num">3</span>C'est le ventre qui fait le mouvement — pas les bras qui tirent</li>
+        <li><span class="step-num">4</span>Reviens lentement en sentant l'étirement des abdos</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Tirer avec les bras — les abdos font tout le travail</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">A2</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Relevés de Jambes Suspendu</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3-4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>12-15 reps</strong></span>
+        <span class="meta-pill">⏱ <strong>Circuit</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Abdos bas</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">🤸</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Barre de traction ou support dips avec appuis-coudes. L'exercice roi pour les abdos du bas — la zone problématique.</p>
+        </div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Suspendu à la barre ou appuis-coudes dans le support</li>
+        <li><span class="step-num">2</span>Lève les genoux vers la poitrine en contractant les abdos bas</li>
+        <li><span class="step-num">3</span>Si tu peux — lève les jambes tendues (plus difficile)</li>
+        <li><span class="step-num">4</span>Descends lentement — ne te balance pas</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Se balancer pour prendre de l'élan — mouvement strict</div>
+        <div class="error-item">Lâcher trop vite en descente</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-card" onclick="toggleCard(this)">
+  <div class="exercise-header">
+    <div class="exercise-num">A3</div>
+    <div class="exercise-main">
+      <div class="exercise-name">Planche</div>
+      <div class="exercise-meta">
+        <span class="meta-pill">📦 <strong>3-4 séries</strong></span>
+        <span class="meta-pill">🔁 <strong>30-60 secondes</strong></span>
+        <span class="meta-pill">⏱ <strong>Circuit</strong></span>
+      </div>
+    </div>
+    <span class="exercise-muscle">Abdos profonds</span>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="exercise-body">
+    <div class="exercise-body-inner">
+      <div class="machine-info">
+        <div class="machine-icon">⬛</div>
+        <div class="machine-text">
+          <h4>Matériel</h4>
+          <p>Tapis de sol. Travaille les abdos profonds (transverse) — essentiels pour la définition abdominale.</p>
+        </div>
+      </div>
+      <div class="sets-display">
+        <div class="set-box"><div class="set-box-val">3-4</div><div class="set-box-label">Séries</div></div>
+        <div class="set-box"><div class="set-box-val">45s</div><div class="set-box-label">Durée</div></div>
+        <div class="set-box"><div class="set-box-val">90s</div><div class="set-box-label">Repos</div></div>
+      </div>
+      <ul class="steps-list">
+        <h4>Exécution</h4>
+        <li><span class="step-num">1</span>Appuis sur les avant-bras et les orteils, corps aligné tête-talons</li>
+        <li><span class="step-num">2</span>Contracte le ventre comme pour rentrer le nombril</li>
+        <li><span class="step-num">3</span>Fesses ni trop hautes ni trop basses — corps droit</li>
+        <li><span class="step-num">4</span>Respire normalement — ne bloque pas la respiration</li>
+      </ul>
+      <div class="errors-box">
+        <h4>Erreurs à éviter</h4>
+        <div class="error-item">Fesses en l'air — le corps doit être une planche droite</div>
+        <div class="error-item">Regarder devant — regarde le sol, nuque dans l'axe</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleCard(card) {
+    card.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
